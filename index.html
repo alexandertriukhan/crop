@@ -29,11 +29,6 @@ h1{font-weight:800;font-size:clamp(64px,11vw,128px);line-height:.9;margin:0}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%}
 .fig text{font:400 14px "JetBrains Mono",Menlo,monospace}
 h2{font-weight:800;font-size:clamp(28px,3.6vw,40px);line-height:1.05;margin:0 0 18px}
-.vals{list-style:none;padding:0;margin:0;border-top:2px solid var(--ink)}
-.vals li{font:500 clamp(18px,2vw,22px)/1.3 Archivo,Arial,sans-serif;padding:12px 0;border-bottom:1px solid var(--rule)}
-.vals b{font-weight:800}
-.vals span{color:var(--mute)}
-.note{color:var(--mute);margin:14px 0 0;font-size:16px}
 .rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;border-top:2px solid var(--ink)}
 .rule{display:grid;grid-template-columns:64px minmax(0,1fr);gap:0 16px;padding:22px 0;border-bottom:1px solid var(--rule)}
 .L{font:800 72px/.8 Archivo,Arial,sans-serif;color:var(--cut)}
@@ -53,18 +48,16 @@ td:first-child{font:500 16px Archivo,Arial,sans-serif;white-space:nowrap}
 .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 56px}
 .cols ul{padding-left:20px;margin:0}
 .cols li{margin-bottom:8px}
-.cols .vals{padding-left:0}.cols .vals li{margin:0}
 .cols p{margin:0 0 10px}
 .nums{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr);gap:16px;margin:14px 0 0}
 .nums div{border-top:2px solid var(--ink);padding-top:8px}
 .nums b{display:block;white-space:nowrap;font:800 clamp(22px,2.6vw,30px)/1.1 Archivo,Arial,sans-serif}
 .nums span{font-size:15px;color:var(--mute)}
-.vals.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
 .more{margin:18px 0 0;font:800 17px Archivo,Arial,sans-serif}.more a{color:var(--cut);text-decoration:none}.more a:hover{text-decoration:underline}
 .ver{margin-top:36px;padding-top:14px;border-top:1px solid var(--rule);color:var(--mute);font-size:16px}.ver b{color:var(--ink)}
 .status p{margin:0;max-width:66ch}
 footer{border-top:2px solid var(--ink);font:500 14px/1.5 Archivo,Arial,sans-serif;color:var(--mute)}
-@media(max-width:760px){.vals.two{grid-template-columns:minmax(0,1fr)}.head,.cols,.rules{grid-template-columns:minmax(0,1fr)}.fig{height:260px}}
+@media(max-width:760px){.head,.cols,.rules{grid-template-columns:minmax(0,1fr)}.fig{height:260px}}
 @media(max-width:600px){.rule{grid-template-columns:44px minmax(0,1fr);gap:0 12px}.L{font-size:52px}.lede{font-size:18px}table{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:block;border:0;padding:2px 0;white-space:normal}.stack td::before{content:attr(data-l)": ";font:800 13px Archivo,Arial,sans-serif;color:var(--mute)}.stack td:first-child{font-weight:800}.stack td:first-child::before{display:none}.nums{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
@@ -82,19 +75,6 @@ footer{border-top:2px solid var(--ink);font:500 14px/1.5 Archivo,Arial,sans-seri
   <div class="fig"><svg id="map" role="img" aria-label="A small core in the middle with areas around it; one area is cut off and the project still runs"></svg></div>
  </div>
 </header>
-
-<section class="band" id="values">
- <div class="wrap">
-  <h2>We value</h2>
-  <ul class="vals two">
-   <li><b>Deleting</b> <span>over reusing</span></li>
-   <li><b>Checking by script</b> <span>over writing rules down</span></li>
-   <li><b>Removing</b> <span>over adding</span></li>
-   <li><b>Asking the source</b> <span>over keeping a copy</span></li>
-  </ul>
-  <p class="note">The right side matters too. When they clash, the left side wins.</p>
- </div>
-</section>
 
 <section class="band" id="rules">
  <div class="wrap">
