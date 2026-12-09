@@ -17,9 +17,9 @@ The right side matters too. When they clash, the left side wins.
 
 ## The four rules
 
-- **C — Core and throwaway areas.** Keep the core small. Everything else is an area you can delete.
+- **C — Core and throwaway areas.** Keep the core small. Everything else is an area you can delete. Areas talk only to the core, through what it offers — never its storage.
 - **R — Ratchet.** Grow only by removing.
-- **O — One truth.** Ask the source. Never keep a copy.
+- **O — One truth.** Every fact lives in one place. Ask the source. Never keep a copy of a fact. Copied code is fine: it is the price of deletable areas.
 - **P — Programmatic checks.** If a script can check it, a script does.
 
 Need to break a rule? Write it down: in the area's own description if it concerns one area, otherwise in `EXCEPTIONS.md`.
