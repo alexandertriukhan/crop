@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CROP — keep the core, crop the rest</title>
+<meta name="description" content="CROP: a methodology for building software with AI agents. Keep a small core, make everything else easy to throw away, let scripts enforce the rules.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121014);--ink:light-dark(#111114,#efedf2);--mute:light-dark(#5d5b66,#a9a5b3);--rule:light-dark(#dcdbe0,#34303a);--cut:light-dark(#d4006f,#ff4fa3);--core:light-dark(#111114,#efedf2);--coreink:light-dark(#ffffff,#121014);--tint:light-dark(#fbeef5,#2a1622);--ok:light-dark(#0a7d45,#7ee2a8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Serif 4",Georgia,serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1080px;margin:0 auto}
+.draft{background:var(--tint);font:500 14px/1.4 Archivo,Arial,sans-serif;padding:10px max(5vw,16px)}
+.draft b{color:var(--cut)}
+h1,h2,h3{font-family:Archivo,Arial,sans-serif;letter-spacing:-.02em}
+.head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px 56px;align-items:center}
+.mark{position:relative;padding:6px 14px}
+.mark::before,.mark::after{content:"";position:absolute;width:20px;height:20px;border:2px solid var(--cut)}
+.mark::before{left:-4px;top:-4px;border-right:0;border-bottom:0}
+.mark::after{right:-4px;bottom:-4px;border-left:0;border-top:0}
+h1{font-weight:800;font-size:clamp(64px,11vw,128px);line-height:.9;margin:0}
+.tag{font:800 clamp(22px,2.8vw,32px)/1.15 Archivo,Arial,sans-serif;letter-spacing:-.02em;margin:0 0 10px}
+.lede{margin:0;font-size:19px;max-width:52ch}
+.fig{position:relative;height:300px;margin-top:24px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font:400 14px "JetBrains Mono",Menlo,monospace}
+h2{font-weight:800;font-size:clamp(28px,3.6vw,40px);line-height:1.05;margin:0 0 18px}
+.vals{list-style:none;padding:0;margin:0;border-top:2px solid var(--ink)}
+.vals li{font:500 clamp(18px,2vw,22px)/1.3 Archivo,Arial,sans-serif;padding:12px 0;border-bottom:1px solid var(--rule)}
+.vals b{font-weight:800}
+.vals span{color:var(--mute)}
+.note{color:var(--mute);margin:14px 0 0;font-size:16px}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;border-top:2px solid var(--ink)}
+.rule{display:grid;grid-template-columns:64px minmax(0,1fr);gap:0 16px;padding:22px 0;border-bottom:1px solid var(--rule)}
+.L{font:800 72px/.8 Archivo,Arial,sans-serif;color:var(--cut)}
+.rule h3{font-size:24px;line-height:1.1;margin:0 0 4px}
+.rule .one{font:800 17px/1.35 Archivo,Arial,sans-serif;margin:0 0 8px}
+.rule p{margin:0 0 8px}
+.rule .k{font-size:15px;color:var(--mute);margin:0}
+.rule .k b{color:var(--ink);font-weight:600}
+.exc{margin:22px 0 0;padding:14px 18px;background:var(--tint);border-left:4px solid var(--cut)}
+.exc b{font-family:Archivo,Arial,sans-serif}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th{font:800 15px Archivo,Arial,sans-serif;text-align:left;border-bottom:2px solid var(--ink);padding:8px 16px 8px 0}
+td{border-bottom:1px solid var(--rule);padding:10px 16px 10px 0;vertical-align:top}
+td:first-child{font:500 16px Archivo,Arial,sans-serif;white-space:nowrap}
+.close{font:800 clamp(20px,2.4vw,26px)/1.3 Archivo,Arial,sans-serif;margin:22px 0 0;max-width:44ch}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 56px}
+.cols ul{padding-left:20px;margin:0}
+.cols li{margin-bottom:8px}
+.cols .vals{padding-left:0}.cols .vals li{margin:0}
+.cols p{margin:0 0 10px}
+.nums{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr);gap:16px;margin:14px 0 0}
+.nums div{border-top:2px solid var(--ink);padding-top:8px}
+.nums b{display:block;white-space:nowrap;font:800 clamp(22px,2.6vw,30px)/1.1 Archivo,Arial,sans-serif}
+.nums span{font-size:15px;color:var(--mute)}
+.vals.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
+.more{margin:18px 0 0;font:800 17px Archivo,Arial,sans-serif}.more a{color:var(--cut);text-decoration:none}.more a:hover{text-decoration:underline}
+.ver{margin-top:36px;padding-top:14px;border-top:1px solid var(--rule);color:var(--mute);font-size:16px}.ver b{color:var(--ink)}
+.status p{margin:0;max-width:66ch}
+footer{border-top:2px solid var(--ink);font:500 14px/1.5 Archivo,Arial,sans-serif;color:var(--mute)}
+@media(max-width:760px){.vals.two{grid-template-columns:minmax(0,1fr)}.head,.cols,.rules{grid-template-columns:minmax(0,1fr)}.fig{height:260px}}
+@media(max-width:600px){.rule{grid-template-columns:44px minmax(0,1fr);gap:0 12px}.L{font-size:52px}.lede{font-size:18px}table{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:block;border:0;padding:2px 0;white-space:normal}.stack td::before{content:attr(data-l)": ";font:800 13px Archivo,Arial,sans-serif;color:var(--mute)}.stack td:first-child{font-weight:800}.stack td:first-child::before{display:none}.nums{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+
+<header class="band">
+ <div class="wrap">
+  <div class="head">
+   <div class="mark"><h1>CROP</h1></div>
+   <div>
+    <p class="tag">Keep the core, crop the rest.</p>
+    <p class="lede">A way to build software with AI agents. Keep a small core. Make everything else easy to throw away. Let scripts, not memory, enforce the rules.</p>
+   </div>
+  </div>
+  <div class="fig"><svg id="map" role="img" aria-label="A small core in the middle with areas around it; one area is cut off and the project still runs"></svg></div>
+ </div>
+</header>
+
+<section class="band" id="values">
+ <div class="wrap">
+  <h2>We value</h2>
+  <ul class="vals two">
+   <li><b>Deleting</b> <span>over reusing</span></li>
+   <li><b>Checking by script</b> <span>over writing rules down</span></li>
+   <li><b>Removing</b> <span>over adding</span></li>
+   <li><b>Asking the source</b> <span>over keeping a copy</span></li>
+  </ul>
+  <p class="note">The right side matters too. When they clash, the left side wins.</p>
+ </div>
+</section>
+
+<section class="band" id="rules">
+ <div class="wrap">
+  <h2>The four rules</h2>
+  <div class="rules">
+   <article class="rule"><span class="L">C</span><div>
+    <h3>Core and throwaway areas</h3>
+    <p class="one">Keep the core small. Everything else is an area you can delete.</p>
+    <p>Each area is a folder under <b>areas/</b> and talks only to <b>core/</b>. Delete any, and the project still runs.</p>
+    <p class="k"><b>Checked by</b> a script that flags imports between areas.</p></div></article>
+   <article class="rule"><span class="L">R</span><div>
+    <h3>Ratchet</h3>
+    <p class="one">Grow only by removing.</p>
+    <p>Every task first asks what to delete and ends with its balance, <b>+N / −M</b> lines. Areas are rewritten, not tested.</p>
+    <p class="k"><b>Checked by</b> size limits and the balance at handoff.</p></div></article>
+   <article class="rule"><span class="L">O</span><div>
+    <h3>One truth</h3>
+    <p class="one">Ask the source. Never keep a copy.</p>
+    <p>Every fact lives in one place: git, the database, or the area that owns it.</p>
+    <p class="k"><b>Checked by</b> a schema check that rejects fields copying git or another area.</p></div></article>
+   <article class="rule"><span class="L">P</span><div>
+    <h3>Programmatic checks</h3>
+    <p class="one">If a script can check it, a script does.</p>
+    <p>A broken rule fails the check and blocks only the task that broke it. The agent keeps the judgement.</p>
+    <p class="k"><b>Checked by</b> gates between task steps.</p></div></article>
+  </div>
+  <p class="exc"><b>Need to break a rule?</b> Write it down: in the area's own description if it concerns one area (it goes when the area goes), otherwise in <b>EXCEPTIONS.md</b>. The checks allow what is written there. Everything else stays red.</p>
+  <p class="more"><a href="compare.html">How CROP compares with Agile, XP and Twelve-Factor →</a></p>
+ </div>
+</section>
+
+<section class="band" id="fit">
+ <div class="wrap cols">
+  <div>
+   <h2>When not to use it</h2>
+   <ul>
+    <li>You don't know the core yet. Build a prototype first.</li>
+    <li>Most of your code can't be lost in a rewrite.</li>
+    <li>Only people write the code, for years.</li>
+   </ul>
+  </div>
+  <div>
+   <h2>Where it comes from</h2>
+   <p>A workbench where AI agents do the work and a person decides. The rules lived in documents, and the agents kept adding.</p>
+   <div class="nums">
+    <div><b>7.8k → 100k</b><span>lines in five weeks</span></div>
+    <div><b>91k</b><span>lines of tests</span></div>
+    <div><b>1 hour</b><span>per test run</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<footer class="band"><div class="wrap">CROP · CC BY 4.0 · v0.1 2026</div></footer>
+
+<script>
+{
+ const s=document.getElementById('map');
+ const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const draw=()=>{
+  const W=s.clientWidth,H=s.clientHeight,n=W<560;
+  const pre=n?'':'areas/';
+  const names=(n?['auth','billing','api','cli']:['auth','billing','api','cli','reports']).map(x=>pre+x+'/');
+  const cut=pre+'search/';
+  const tw=n?92:170,th=34,cw=n?84:132,ch=n?50:66;
+  const dx=W-tw/2-(n?14:30),cx=n?W*0.38:W*0.40,cy=H/2-(n?0:10);
+  const rx=Math.min(cx-tw/2-22,n?999:330),ry=H/2-th/2-24;
+  const k=names.length,out=[];
+  const nx=cx-tw/2-10,np=[[cx,cy-ry],[cx-nx,cy-ry*0.42],[cx-nx,cy+ry*0.42],[cx,cy+ry]];
+  const tiles=names.map((t,i)=>{if(n)return{t,x:np[i][0],y:np[i][1]};const a=Math.PI*(0.30+1.40*i/(k-1));return{t,x:cx+Math.cos(a)*rx,y:cy-Math.sin(a)*ry}});
+  const m=8,L=18;
+  out.push(`<path d="M${m} ${m+L}V${m}H${m+L}M${W-m-L} ${m}H${W-m}V${m+L}M${m} ${H-m-L}V${H-m}H${m+L}M${W-m-L} ${H-m}H${W-m}V${H-m-L}" fill="none" stroke="var(--cut)" stroke-width="2"/>`);
+  for(const p of tiles)out.push(`<line x1="${cx}" y1="${cy}" x2="${p.x}" y2="${p.y}" stroke="var(--ink)" stroke-width="2"/>`);
+  const x1=cx+cw/2,x2=dx-tw/2,mx=(x1+x2)/2;
+  out.push(`<line x1="${x1}" y1="${cy}" x2="${x2}" y2="${cy}" stroke="var(--cut)" stroke-width="2" stroke-dasharray="6 6"/>`);
+  out.push(`<path d="M${mx-8} ${cy-8}L${mx+8} ${cy+8}M${mx+8} ${cy-8}L${mx-8} ${cy+8}" stroke="var(--cut)" stroke-width="3"/>`);
+  out.push(`<rect x="${cx-cw/2}" y="${cy-ch/2}" width="${cw}" height="${ch}" rx="6" fill="var(--core)"/>`);
+  out.push(`<text x="${cx}" y="${cy+(n?6:2)}" text-anchor="middle" fill="var(--coreink)" style="font-weight:700;font-size:${n?16:20}px">core/</text>`);
+  if(!n)out.push(`<text x="${cx}" y="${cy+22}" text-anchor="middle" fill="var(--coreink)" style="font-size:13px">tested</text>`);
+  for(const p of tiles)out.push(`<rect x="${p.x-tw/2}" y="${p.y-th/2}" width="${tw}" height="${th}" rx="4" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/>`,`<text x="${p.x}" y="${p.y+5}" text-anchor="middle" fill="var(--ink)">${esc(p.t)}</text>`);
+  out.push(`<g transform="rotate(6 ${dx} ${cy})"><rect x="${dx-tw/2}" y="${cy-th/2}" width="${tw}" height="${th}" rx="4" fill="var(--bg)" stroke="var(--cut)" stroke-width="2" stroke-dasharray="6 5"/><text x="${dx}" y="${cy+5}" text-anchor="middle" fill="var(--cut)">${esc(cut)}</text></g>`);
+  const lines=n?[['deleted','var(--cut)'],['still runs','var(--mute)']]:[['$ rm -rf '+cut,'var(--cut)'],['✓ build  ✓ core tests','var(--ok)']];
+  lines.forEach(([t,c],i)=>out.push(`<text x="${n?dx:Math.min(dx,W-120)}" y="${cy+th/2+30+i*20}" text-anchor="middle" fill="${c}">${esc(t)}</text>`));
+  s.innerHTML=out.join('');
+ };
+ const ro=new ResizeObserver(draw);ro.observe(s);
+}
+</script>
+</body>
+</html>

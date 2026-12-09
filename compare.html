@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CROP — compared with other methods</title>
+<meta name="description" content="How CROP compares with the Agile Manifesto, XP and TDD, the Twelve-Factor App, Clean Architecture, the Unix philosophy and evolutionary architecture.">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Source+Serif+4:opsz,wght@8..60,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121014);--ink:light-dark(#111114,#efedf2);--mute:light-dark(#5d5b66,#a9a5b3);--rule:light-dark(#dcdbe0,#34303a);--cut:light-dark(#d4006f,#ff4fa3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Serif 4",Georgia,serif;padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1080px;margin:0 auto}
+a{color:var(--cut);font:800 16px Archivo,Arial,sans-serif;text-decoration:none}
+h1{font:800 clamp(30px,4vw,44px)/1.05 Archivo,Arial,sans-serif;letter-spacing:-.02em;margin:18px 0 18px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th{font:800 15px Archivo,Arial,sans-serif;text-align:left;border-bottom:2px solid var(--ink);padding:8px 16px 8px 0}
+td{border-bottom:1px solid var(--rule);padding:10px 16px 10px 0;vertical-align:top}
+td:first-child{font:500 16px Archivo,Arial,sans-serif;white-space:nowrap}
+p.close{font:800 clamp(20px,2.4vw,26px)/1.3 Archivo,Arial,sans-serif;margin:22px 0 0;max-width:44ch}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:block;border:0;padding:2px 0;white-space:normal}.stack td::before{content:attr(data-l)": ";font:800 13px Archivo,Arial,sans-serif;color:var(--mute)}.stack td:first-child{font-weight:800}.stack td:first-child::before{display:none}}
+</style></head><body><div class="wrap">
+<a href="index.html">← CROP</a>
+<h1>Standing on shoulders</h1>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Method</th><th>We take</th><th>We differ</th></tr></thead>
+<tbody>
+<tr><td>Agile Manifesto</td><td data-l="We take">The “X over Y” form</td><td data-l="We differ">It is about people and customers; CROP is about code agents write</td></tr>
+<tr><td>XP and TDD</td><td data-l="We take">Simple design, YAGNI, small steps</td><td data-l="We differ">Only the core is tested; areas are rewritten</td></tr>
+<tr><td>Twelve-Factor App</td><td data-l="We take">Short numbered rules</td><td data-l="We differ">It is about deploying; CROP is about how code grows</td></tr>
+<tr><td>Clean Architecture</td><td data-l="We take">Dependencies point to the core</td><td data-l="We differ">One layer, not many</td></tr>
+<tr><td>Unix philosophy</td><td data-l="We take">Do one thing well</td><td data-l="We differ">Areas don't talk to each other at all</td></tr>
+<tr><td>Evolutionary architecture</td><td data-l="We take">Fitness functions</td><td data-l="We differ">Checks are the only way a rule is held</td></tr>
+</tbody></table></div>
+<p class="close">Those were written for people, who remember and hate throwing code away. CROP is for agents, who forget but rewrite in minutes.</p>
+</div></body></html>
