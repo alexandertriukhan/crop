@@ -103,8 +103,8 @@ footer{border-top:2px solid var(--ink);font:500 14px/1.5 Archivo,Arial,sans-seri
    <article class="rule"><span class="L">C</span><div>
     <h3>Core and throwaway areas</h3>
     <p class="one">Keep the core small. Everything else is an area you can delete.</p>
-    <p>Each area is a folder under <b>areas/</b> and talks only to <b>core/</b>. Delete any, and the project still runs.</p>
-    <p class="k"><b>Checked by</b> a script that flags imports between areas.</p></div></article>
+    <p>Each area is a folder under <b>areas/</b> and talks only to <b>core/</b>, through what the core offers — never its storage. Delete any, and the project still runs.</p>
+    <p class="k"><b>Checked by</b> a script that flags imports between areas and any area reading the core's tables.</p></div></article>
    <article class="rule"><span class="L">R</span><div>
     <h3>Ratchet</h3>
     <p class="one">Grow only by removing.</p>
@@ -112,8 +112,8 @@ footer{border-top:2px solid var(--ink);font:500 14px/1.5 Archivo,Arial,sans-seri
     <p class="k"><b>Checked by</b> size limits and the balance at handoff.</p></div></article>
    <article class="rule"><span class="L">O</span><div>
     <h3>One truth</h3>
-    <p class="one">Ask the source. Never keep a copy.</p>
-    <p>Every fact lives in one place: git, the database, or the area that owns it.</p>
+    <p class="one">Ask the source. Never keep a copy of a fact.</p>
+    <p>Every fact lives in one place: git, the database, or the area that owns it. Copied code is fine: it is the price of deletable areas.</p>
     <p class="k"><b>Checked by</b> a schema check that rejects fields copying git or another area.</p></div></article>
    <article class="rule"><span class="L">P</span><div>
     <h3>Programmatic checks</h3>
